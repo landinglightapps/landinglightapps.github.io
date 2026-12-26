@@ -1,0 +1,39 @@
+/* The colours come from each page: --night --accent --on --words --quiet --line --glow */
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100%; background: var(--night) }
+body { min-height: 100dvh; font: 400 1.0625rem/1.6 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--words); background: radial-gradient(120% 34rem at 50% 22rem, rgb(var(--glow) / .5), transparent 70%) no-repeat var(--night) }
+.picture { height: clamp(15rem, 44svh, 34rem); overflow: hidden; -webkit-mask: linear-gradient(#000 60%, rgb(0 0 0 / .5) 84%, transparent); mask: linear-gradient(#000 60%, rgb(0 0 0 / .5) 84%, transparent) }
+.picture img { display: block; width: 100%; height: 100%; object-fit: cover }
+main { max-width: 39rem; margin: 0 auto; padding: 1.25rem max(1.5rem, env(safe-area-inset-right)) max(2.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left)) }
+.app { display: inline-flex; align-items: center; gap: .7rem; min-height: 2.75rem; font-weight: 600; color: var(--accent); text-decoration: none }
+.app img { width: 2.5rem; height: 2.5rem; border-radius: .6rem }
+.icon { display: block; width: 5rem; height: 5rem; border-radius: 1.15rem; box-shadow: 0 .4rem 1.4rem rgb(0 0 0 / .3) }
+h1 { margin: .9rem 0 0; font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -.015em; text-wrap: balance }
+.tagline { margin-top: .5rem; font-size: 1.3125rem; font-weight: 600; line-height: 1.35; color: var(--accent); text-wrap: balance }
+.lead { margin-top: .8rem; font-size: 1.1875rem; line-height: 1.5; color: var(--quiet); text-wrap: pretty }
+.devices { margin-top: 1.2rem; color: var(--quiet) }
+.soon { margin-top: .25rem; font-weight: 650 }
+section { padding: 1.35rem 0; border-top: 1px solid var(--line) }
+.lead + section { margin-top: 1.8rem }
+h2 { font-size: 1.1875rem; font-weight: 650; line-height: 1.35 }
+section p { margin-top: .35rem; color: var(--quiet); text-wrap: pretty }
+.button { display: inline-flex; align-items: center; min-height: 3rem; margin-top: .9rem; padding: .5rem 1.35rem; border-radius: 1.5rem; background: var(--accent); color: var(--on); font-weight: 650; text-decoration: none; overflow-wrap: anywhere }
+.button:hover { background: color-mix(in srgb, var(--accent) 86%, var(--words)) }
+.apps { list-style: none; padding: 0; margin: 1.8rem 0 0 }
+.apps li { padding: 1.1rem 0; border-top: 1px solid var(--line) }
+.card { display: flex; align-items: center; gap: 1rem; color: var(--quiet); text-decoration: none; line-height: 1.4 }
+.card img { flex: none; width: 4.5rem; height: 4.5rem; border-radius: 1rem }
+.card strong { display: block; font-size: 1.3125rem; font-weight: 650; color: var(--words) }
+.card:hover strong { color: var(--accent) }
+.links a, footer a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: 1.5rem; color: var(--accent); text-underline-offset: .25em }
+.apps .links { padding-left: 5.5rem }
+.changed { padding: 1rem 0; border-top: 1px solid var(--line); font-size: .9375rem; color: var(--quiet) }
+footer { display: flex; flex-wrap: wrap; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .9375rem }
+.soon + footer, .button + footer { margin-top: 1.8rem }
+a:focus-visible { outline: 3px solid var(--words); outline-offset: 3px; border-radius: .5rem }
+/* wider than it is tall: the picture keeps the left half, and an open Duo folds between the two */
+@media (min-width: 46rem) and (min-aspect-ratio: 11/10) {
+  body { display: grid; grid-template-columns: 1fr 1fr; background: radial-gradient(70% 80% at 62% 30%, rgb(var(--glow) / .45), transparent 75%) fixed var(--night) }
+  .picture { position: sticky; top: 0; height: 100dvh; -webkit-mask: linear-gradient(90deg, #000 70%, transparent); mask: linear-gradient(90deg, #000 70%, transparent) }
+  main { align-self: center; margin: 0; padding: 3rem max(clamp(1.75rem, 4vw, 5rem), env(safe-area-inset-right)) 3rem clamp(1.75rem, 4vw, 5rem) }
+}
